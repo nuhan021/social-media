@@ -1,0 +1,19 @@
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+<script>
+  const socket = io("http://localhost:3000");
+
+  socket.on("connect", () => {
+    console.log("Connected with id:", socket.id);
+  });
+
+  socket.on("message", (msg) => {
+    console.log("Received:", msg);
+  });
+
+  // বার্তা পাঠাও
+  function sendMessage() {
+    socket.emit("message", "Hello from browser tab!");
+  }
+</script>
+
+<button onclick="sendMessage()">Send</button>
