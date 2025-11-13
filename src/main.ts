@@ -9,9 +9,9 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new ValidationPipe({
-      whitelist: true,           // শুধু DTO তে থাকা ফিল্ড গ্রহণ করবে
-      forbidNonWhitelisted: true, // অতিরিক্ত ফিল্ড দিলে এরর
-      transform: true,           // string → number ইত্যাদি অটো কনভার্ট
+      whitelist: true,           
+      forbidNonWhitelisted: true, 
+      transform: true,           
       transformOptions: {
         enableImplicitConversion: true,
       }
